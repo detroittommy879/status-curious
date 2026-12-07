@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>Social preview card</title>
+  <!--
+    Template for link-preview images (Open Graph / Twitter cards), 1200 × 630.
+    Regenerate after changing it:  node scripts/make_og_images.js  (see docs/SHARING.md)
+    ?title=...&kicker=...&variant=neon
+  -->
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/brand.css" />
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      background:
+        radial-gradient(700px 420px at 12% 20%, rgba(122, 44, 255, 0.28), transparent 70%),
+        radial-gradient(620px 420px at 92% 85%, rgba(0, 216, 255, 0.16), transparent 70%),
+        radial-gradient(500px 300px at 70% 10%, rgba(224, 33, 138, 0.14), transparent 70%),
+        #090b12;
+      color: #eef2f8;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 80px; box-sizing: border-box;
+    }
+    .og-brand .sc-brand { --sc-size: 150px; justify-content: flex-start; }
+    .og-kicker { font-family: "Outfit", sans-serif; font-weight: 500; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: #8fe9ff; margin: 46px 0 10px; }
+    .og-title { font-family: "Outfit", sans-serif; font-weight: 650; font-size: 64px; line-height: 1.05; letter-spacing: -0.015em; margin: 0; max-width: 1040px; }
+    .og-title:empty, .og-kicker:empty { display: none; }
+    .og-foot { position: absolute; left: 80px; right: 80px; bottom: 44px; display: flex; justify-content: space-between; font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 22px; color: #a9b4c8; }
+    .og-only-brand .og-brand .sc-brand { --sc-size: 230px; justify-content: center; }
+    .og-only-brand { align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="og-brand">
+    <div class="sc-brand" aria-hidden="true">
+      <canvas class="sc-emblem" data-variant="neon"></canvas>
+      <div class="sc-wordmark">
+        <span class="sc-word1">STATUS:</span>
+        <span class="sc-word2">CUR<span class="sc-i">I<svg class="sc-spark" viewBox="-10 -10 20 20"><path fill="currentColor" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z"/></svg></span>OUS</span>
+        <span class="sc-tagline">OPEN-SOURCE SURVEYS &amp; INSIGHTS</span>
+      </div>
+    </div>
+  </div>
+  <p class="og-kicker" id="kicker"></p>
+  <h1 class="og-title" id="title"></h1>
+  <div class="og-foot" id="foot"><span id="foot-l"></span><span id="foot-r"></span></div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.getElementById("title").textContent = q.get("title") || "";
+    document.getElementById("kicker").textContent = q.get("kicker") || "";
+    document.getElementById("foot-l").textContent = q.get("foot") || "";
+    document.getElementById("foot-r").textContent = q.get("host") || "";
+    if (!q.get("title")) document.body.classList.add("og-only-brand");
+    const v = q.get("variant"); if (v) document.querySelector(".sc-emblem").dataset.variant = v;
+  </script>
+  <script src="../js/brand-mark.js"></script>
+</body>
+</html>

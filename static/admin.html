@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Survey Owner Dashboard — __SITE_NAME__</title>
+  <script>
+    window.__APP_CONFIG__ = __APP_CONFIG_JSON__;
+    (function(){try{var s=localStorage.getItem("pp_theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23818cf8'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23818cf8' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="__BASE_PATH__/static/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="__BASE_PATH__/">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>__SITE_NAME__ · Owner</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="logout-btn" type="button" class="icon-btn" style="display:none;">Lock</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-wide" id="admin-root">
+    <section id="auth-card" class="card" style="max-width:480px;margin:1.5rem auto;">
+      <h1>Survey Owner Login</h1>
+      <p class="muted">Sign in with your dedicated survey username (<code>__ADMIN_USERNAME__</code>) and <code>ADMIN_API_KEY</code> from <code>.env</code>.</p>
+      <form id="auth-form" method="post" action="javascript:void(0)">
+        <div class="field-group">
+          <label class="field-label" for="admin-username-input">Username</label>
+          <input
+            id="admin-username-input"
+            name="username"
+            class="input"
+            type="text"
+            autocomplete="username"
+            value="__ADMIN_USERNAME__"
+            required
+          />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="api-key-input">API Key</label>
+          <input
+            id="api-key-input"
+            name="password"
+            class="input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Paste ADMIN_API_KEY…"
+            required
+          />
+        </div>
+        <label class="option-item" style="min-height:auto;padding:0.55rem 0.75rem;margin-bottom:0.85rem;">
+          <input id="remember-key" type="checkbox" />
+          <span class="option-label" style="font-size:0.88rem;">Remember key in this browser (localStorage)</span>
+        </label>
+        <div id="auth-error" class="q-error" style="display:none;"></div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary btn-full">Unlock Dashboard</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="admin-app" style="display:none;"></section>
+  </main>
+
+  <footer class="footer">
+    <span><a href="__BASE_PATH__/">Public Surveys</a> · <a href="__BASE_PATH__/docs">OpenAPI Docs</a> · <a href="__BASE_PATH__/llms.txt">Agent Guide</a></span>
+  </footer>
+
+  <script src="__BASE_PATH__/static/js/theme.js"></script>
+  <script src="__BASE_PATH__/static/js/admin-editor.js"></script>
+  <script src="__BASE_PATH__/static/js/admin-feedback.js"></script>
+  <script src="__BASE_PATH__/static/js/admin-logic.js"></script>
+  <script src="__BASE_PATH__/static/js/admin-history.js"></script>
+  <script src="__BASE_PATH__/static/js/admin.js"></script>
+</body>
+</html>

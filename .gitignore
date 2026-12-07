@@ -1,0 +1,31 @@
+# Environment
+.env
+.env.local
+
+# Persistent SQLite database & backups
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS / Editor
+.DS_Store
+*.swp
+.vscode/
+
+# Deployment-specific notes (real hostnames, server paths, infra). Never published.
+*.local.md
+
+# Node (optional browser tests) and CI artifacts
+node_modules/
+verify-output.log
+test-results/

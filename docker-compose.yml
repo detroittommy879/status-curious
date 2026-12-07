@@ -1,0 +1,44 @@
+services:
+  surveys:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Container user matches the owner of ./data (set APP_UID/APP_GID in .env if yours isn't 1001)
+        APP_UID: ${APP_UID:-1001}
+        APP_GID: ${APP_GID:-1001}
+    container_name: status-curious
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/surveys.db
+      SEED_DIR: /app/surveys
+    ports:
+      - "127.0.0.1:${PORT:-3777}:8000"
+    volumes:
+      - ./data:/app/data
+      - ./surveys:/app/surveys:ro
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3); assert r.status == 200"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -1,0 +1,65 @@
+name: Survey Verification Suite
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt
+
+      - name: Run launch verification suite
+        id: verify
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ./scripts/verify.sh 2>&1 | tee verify-output.log
+
+      - name: Generate sanitized failure report (for bounded agent triage)
+        if: steps.verify.outcome != 'success'
+        run: |
+          {
+            echo "# CI Verification Failure Report"
+            echo ""
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
+            echo "- **Branch / Ref:** \`${GITHUB_REF_NAME}\`"
+            echo "- **Workflow Run:** ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo ""
+            echo "## Failing Tests & Expected vs. Actual Output (Sanitized)"
+            echo '```text'
+            grep -E "FAILED|AssertionError|E   assert|FAIL:" verify-output.log | tail -n 80 || tail -n 60 verify-output.log
+            echo '```'
+            echo ""
+            echo "## Agent Fix Protocol"
+            echo "1. Reproduce locally with \`./scripts/verify.sh\` on a new branch."
+            echo "2. Make the smallest fix without weakening assertions or changing expected behavior."
+            echo "3. Re-run the failing test plus the full \`./scripts/verify.sh\` suite."
+            echo "4. Stop and report to a human reviewer after at most **2 unsuccessful fix attempts**."
+            echo "5. Require human review before merging to \`main\` or deploying."
+          } > failure-report.md
+          cat failure-report.md
+
+      - name: Upload failure report artifact
+        if: steps.verify.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-failure-report
+          path: failure-report.md
+
+      - name: Fail job if verification failed
+        if: steps.verify.outcome != 'success'
+        run: exit 1

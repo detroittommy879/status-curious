@@ -1,0 +1,1066 @@
+{
+  "slug": "adhd-ai-sentiment",
+  "title": "How programmers experience AI tools",
+  "description": "A short community survey about coding preferences, generative AI use, and optional questions about ADHD.",
+  "disclaimer": "For community curiosity only—not medical, clinical, or academic research.",
+  "schema_version": "2.1.1",
+  "dataset_mode": "pilot",
+  "status": "open",
+  "default_locale": "en",
+  "front_page": {
+    "subtitle": "A short community survey about coding preferences, generative AI use, and optional questions about ADHD.",
+    "intro": "We’re curious how people in and around tech experience generative AI tools—such as ChatGPT, Claude, code-completion assistants, and AI coding agents. You’re welcome whether or not you have ADHD, and whether you use AI daily, tried it once, or have never used it.",
+    "intended_audience": "Anyone in or around programming and tech—including people with ADHD, people without ADHD, daily AI users, former users, and people who avoid AI.",
+    "time_estimate": "Estimated 2–4 minutes (being verified during pilot).",
+    "what_is_collected": "Your survey answers (stored as stable option IDs), broad recruitment link tag (if present in the URL, e.g. ?source=...), language used, and a one-way keyed network hash used only as a duplicate quality signal. No account, name, or email is requested.",
+    "who_can_see": "The survey owner reviews aggregate numbers and private free-text responses (with optional AI-assisted theme grouping checked by a human). Only a manually reviewed, dated aggregate summary is published publicly—small groups (< 5) are suppressed and raw free-text or health write-ins are never published.",
+    "privacy_facts": [
+      "Your answers are stored without names, accounts, emails, or raw IP addresses.",
+      "At the end you can choose to leave an email to get the results early. It goes on a separate list that isn't connected to your answers, and it's deleted once the results are sent.",
+      "Standard web-server access logs (Apache2 on this host, rotated daily for up to 14 days) and the Cloudflare edge proxy record normal HTTP metadata such as IP address, timestamp, URL path, and user agent.",
+      "Free-text comments and optional health write-ins stay private and are excluded from public releases.",
+      "All health questions are optional—you can complete the survey without sharing any health information."
+    ],
+    "start_button_label": "Start survey"
+  },
+  "results_status_message": "Responses are currently being collected. No live counts or preliminary charts are shown while collection is open. A dated, human-reviewed summary will be published at this permanent link once review is complete.",
+  "expected_update_date": "To be announced after pilot review",
+  "min_responses_for_review": 20,
+  "small_group_threshold": 5,
+  "max_per_ip_hash": 0,
+  "allow_agent_submissions": true,
+  "default_crosstab_row": "adhd_status",
+  "default_crosstab_col": "ai_sentiment_overall",
+  "feedback": {
+    "enabled": true,
+    "origin_story": "AI coding tools: love them or hate them, and does ADHD play a role?\n\nPeople react very differently to AI coding tools. Some say AI finally helps them get started and stay unstuck. Others find that checking AI output is draining or pulls them off track.\n\nI'm curious whether having ADHD or not, and the type of ADHD (if one has it) is part of the pattern:\n\nInattentive: low energy, easily bored, hard to get started - does AI help with the arousal / energy issues? The boredom?\n\nHyperactive/impulsive: high energy, restless, impulsive/acts fast - does AI take away the fun for you? You want to do the tasks but instead, you are under pressure to just tell the AI to do it?\n\nCombined: a mix of both - Like using AI for coding? Hate using AI for coding?\n\nOr maybe it has less to do with ADHD and more to do with experience: how many years you've been coding, or how deep your skills go.\n\nYour answers will help me find out which of these actually matters.",
+    "research_question": "Do programmers with ADHD experience generative AI tools differently from other programmers? Differently when they feel that their ADHD meds are working good? Does how much someone enjoys hands-on implementation change how they feel about AI?",
+    "reviewer_note": "The survey isn't final. Tell me if a question is confusing, if the answer options don't fit you, if a question feels too personal, or if it doesn't help answer the question above. You can skip anything.",
+    "allow_proposals": true
+  },
+  "share": {
+    "enabled": true,
+    "target_group": "Anyone who writes code, with or without ADHD. People who love AI tools, people who avoid them, and people who have never tried them are all welcome.",
+    "message": "Quick anonymous survey (2–4 min) on how programmers experience AI tools, with optional questions about ADHD.",
+    "results_signup": true
+  },
+  "questions": [
+    {
+      "id": "ai_sentiment_overall",
+      "type": "scale",
+      "title": "Overall, how favorable or unfavorable is your view of generative AI tools?",
+      "help_text": "Generative AI tools include chatbots (such as ChatGPT or Claude), code-completion assistants, and AI coding agents. Pick a point from 1 to 7, or choose the option outside the scale if you haven’t formed an opinion.",
+      "required": true,
+      "scale_min": 1,
+      "scale_max": 7,
+      "scale_min_label": "Very unfavorable",
+      "scale_mid_label": "Neither favorable nor unfavorable",
+      "scale_max_label": "Very favorable",
+      "scale_na_value": "no_opinion",
+      "scale_na_label": "I haven’t formed an opinion"
+    },
+    {
+      "id": "ai_days_30d",
+      "type": "single_choice",
+      "title": "In the past 30 days, on how many days did you use a generative AI tool?",
+      "required": true,
+      "options": [
+        { "value": "days_0", "label": "0 days" },
+        { "value": "days_1_2", "label": "1–2 days" },
+        { "value": "days_3_9", "label": "3–9 days" },
+        { "value": "days_10_19", "label": "10–19 days" },
+        { "value": "days_20_30", "label": "20–30 days" }
+      ]
+    },
+    {
+      "id": "ai_ever_used",
+      "type": "single_choice",
+      "title": "Have you ever used a generative AI tool?",
+      "required": true,
+      "show_if": {
+        "question_id": "ai_days_30d",
+        "operator": "equals",
+        "values": ["days_0"]
+      },
+      "options": [
+        { "value": "yes_former", "label": "Yes, I have used one before" },
+        { "value": "no_never", "label": "No, I have never used one" }
+      ]
+    },
+    {
+      "id": "ai_coding_use_cases",
+      "type": "multi_choice",
+      "title": "Which of these have you personally used generative AI for while coding?",
+      "help_text": "Select all that apply.",
+      "required": false,
+      "allow_other": true,
+      "other_label": "Something else",
+      "show_if": {
+        "any": [
+          {
+            "question_id": "ai_days_30d",
+            "operator": "in",
+            "values": ["days_1_2", "days_3_9", "days_10_19", "days_20_30"]
+          },
+          {
+            "question_id": "ai_ever_used",
+            "operator": "equals",
+            "values": ["yes_former"]
+          }
+        ]
+      },
+      "options": [
+        { "value": "explain_debug", "label": "Explaining or debugging code" },
+        { "value": "autocomplete", "label": "Suggesting code as I type" },
+        { "value": "generate_code", "label": "Generating code from a request" },
+        { "value": "agent_multistep", "label": "Having an agent carry out a multi-step change" },
+        { "value": "none_coding", "label": "None of these — I haven’t used AI for coding", "exclusive": true, "semantic_role": "none" }
+      ]
+    },
+    {
+      "id": "ai_task_effect_30d",
+      "type": "single_choice",
+      "title": "Thinking about technical tasks where you used AI in the past 30 days, how did it affect your ability to complete those tasks?",
+      "required": false,
+      "show_if": {
+        "question_id": "ai_days_30d",
+        "operator": "in",
+        "values": ["days_1_2", "days_3_9", "days_10_19", "days_20_30"]
+      },
+      "options": [
+        { "value": "much_harder", "label": "Much harder" },
+        { "value": "somewhat_harder", "label": "Somewhat harder" },
+        { "value": "no_difference", "label": "No noticeable difference", "semantic_role": "neutral" },
+        { "value": "somewhat_easier", "label": "Somewhat easier" },
+        { "value": "much_easier", "label": "Much easier" },
+        { "value": "varied_too_much", "label": "Varied too much by task to say", "semantic_role": "unsure" },
+        { "value": "no_tech_tasks", "label": "I didn’t use AI for technical tasks", "semantic_role": "not_applicable" }
+      ]
+    },
+    {
+      "id": "ai_experienced_benefits",
+      "type": "multi_choice",
+      "title": "Which of these, if any, have you personally experienced when using generative AI?",
+      "help_text": "Select all that apply.",
+      "required": false,
+      "allow_other": true,
+      "other_label": "Something else",
+      "show_if": {
+        "any": [
+          {
+            "question_id": "ai_days_30d",
+            "operator": "in",
+            "values": ["days_1_2", "days_3_9", "days_10_19", "days_20_30"]
+          },
+          {
+            "question_id": "ai_ever_used",
+            "operator": "equals",
+            "values": ["yes_former"]
+          }
+        ]
+      },
+      "options": [
+        { "value": "start_task", "label": "Helped me start a task" },
+        { "value": "resume_thread", "label": "Helped me resume after losing my train of thought" },
+        { "value": "finish_repetitive", "label": "Made repetitive work easier to finish" },
+        { "value": "think_through", "label": "Gave me a way to think through an idea" },
+        { "value": "understand_code", "label": "Helped me understand unfamiliar code or errors" },
+        { "value": "non_coding_admin", "label": "Helped with non-coding work such as writing or organizing" },
+        { "value": "none", "label": "None of these", "exclusive": true, "semantic_role": "none" }
+      ]
+    },
+    {
+      "id": "ai_concerns",
+      "type": "multi_choice",
+      "title": "Which concerns, if any, do you have about generative AI?",
+      "help_text": "Select all that apply.",
+      "required": false,
+      "allow_other": true,
+      "other_label": "Something else",
+      "options": [
+        { "value": "ethics_copyright", "label": "Ethics, copyright, or impact on creative work" },
+        { "value": "environment", "label": "Environmental or energy impact" },
+        { "value": "review_drain", "label": "Reviewing or debugging AI output feels more draining than writing it myself" },
+        { "value": "less_enjoyable", "label": "Takes away the enjoyment of solving problems myself" },
+        { "value": "skill_loss", "label": "Concerns about losing skills or deep understanding" },
+        { "value": "sidetracked", "label": "Getting sidetracked or spending longer than intended" },
+        { "value": "workplace_pressure", "label": "Workplace hype or pressure to use AI" },
+        { "value": "privacy_control", "label": "Privacy, security, or corporate control" },
+        { "value": "none", "label": "None of these", "exclusive": true, "semantic_role": "none" }
+      ]
+    },
+    {
+      "id": "coding_role",
+      "type": "single_choice",
+      "title": "Which best describes the role or activity where you do most of your technical work?",
+      "required": false,
+      "allow_other": true,
+      "other_label": "Another role",
+      "options": [
+        { "value": "swe", "label": "Software engineer / developer" },
+        { "value": "devops_infra_sec", "label": "DevOps / SRE / infrastructure / security" },
+        { "value": "data_ml", "label": "Data / ML / AI engineer" },
+        { "value": "lead_em", "label": "Tech lead / architect / engineering manager" },
+        { "value": "student_hobby", "label": "Student or hobbyist programmer" },
+        { "value": "non_coding_tech", "label": "Non-coding tech role (design, product, QA, etc.)" },
+        { "value": "no_tech_work", "label": "I don’t currently do technical work", "semantic_role": "not_applicable" }
+      ]
+    },
+    {
+      "id": "paid_coding",
+      "type": "single_choice",
+      "title": "Do you currently write code as part of paid work?",
+      "required": false,
+      "options": [
+        { "value": "yes", "label": "Yes" },
+        { "value": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "enjoy_implementation",
+      "type": "single_choice",
+      "title": "When you’re free to choose how to work, how much do you enjoy writing the implementation details of code yourself?",
+      "required": false,
+      "show_if": {
+        "question_id": "coding_role",
+        "operator": "not_in",
+        "values": ["no_tech_work", "non_coding_tech"]
+      },
+      "options": [
+        { "value": "not_at_all", "label": "Not at all" },
+        { "value": "a_little", "label": "A little" },
+        { "value": "somewhat", "label": "Somewhat" },
+        { "value": "quite_a_bit", "label": "Quite a bit" },
+        { "value": "a_great_deal", "label": "A great deal" }
+      ]
+    },
+    {
+      "id": "workplace_ai_pressure",
+      "type": "single_choice",
+      "title": "In your current paid coding work, how much pressure do you feel to use AI tools?",
+      "required": false,
+      "show_if": {
+        "question_id": "paid_coding",
+        "operator": "equals",
+        "values": ["yes"]
+      },
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "a_little", "label": "A little" },
+        { "value": "some", "label": "Some" },
+        { "value": "quite_a_bit", "label": "Quite a bit" },
+        { "value": "a_great_deal", "label": "A great deal" },
+        { "value": "unsure", "label": "Unsure", "semantic_role": "unsure" }
+      ]
+    },
+    {
+      "id": "adhd_status",
+      "type": "single_choice",
+      "title": "Which best describes your ADHD status?",
+      "help_text": "Optional—you can skip all health questions and still complete the survey.",
+      "required": false,
+      "options": [
+        { "value": "diagnosed", "label": "Formally diagnosed with ADHD" },
+        { "value": "evaluating", "label": "Currently being evaluated, without a diagnosis yet" },
+        { "value": "suspected", "label": "I suspect I have ADHD and am not currently being evaluated" },
+        { "value": "unsure", "label": "I’m unsure", "semantic_role": "unsure" },
+        { "value": "no_adhd", "label": "I don’t think I have ADHD" },
+        { "value": "prefer_not", "label": "Prefer not to say", "semantic_role": "declined" }
+      ]
+    },
+    {
+      "id": "adhd_pattern_self_report",
+      "type": "single_choice",
+      "title": "Which pattern best describes your experience of ADHD?",
+      "help_text": "Choose the description that fits you. You can use your own experience or a description from an assessment.",
+      "explainer_title": "What do these descriptions mean?",
+      "explainer_body": "Inattention can mean losing focus, losing track of tasks, or often feeling tired, low on energy or bored. Hyperactivity or impulsivity can mean having lots of energy, feeling restless, or acting before you mean to. Choose “Both” if both patterns fit.",
+      "required": false,
+      "show_if": {
+        "question_id": "adhd_status",
+        "operator": "in",
+        "values": ["diagnosed", "suspected", "evaluating"]
+      },
+      "options": [
+        { "value": "inattentive", "label": "Mostly inattention, low energy (including feeling tired often or feeling bored often)" },
+        { "value": "hyperactive_impulsive", "label": "Mostly hyperactivity (including having lots of energy) or impulsivity" },
+        { "value": "combined", "label": "Both inattention and hyperactivity or impulsivity" },
+        { "value": "another_pattern", "label": "I’d describe my experience another way" },
+        { "value": "unsure", "label": "I’m unsure", "semantic_role": "unsure" },
+        { "value": "prefer_not", "label": "Prefer not to say", "semantic_role": "declined" }
+      ]
+    },
+    {
+      "id": "adhd_meds_30d",
+      "type": "single_choice",
+      "title": "In the past 30 days, have you taken prescription medication as treatment for ADHD?",
+      "required": false,
+      "show_if": {
+        "question_id": "adhd_status",
+        "operator": "in",
+        "values": ["diagnosed", "suspected", "evaluating"]
+      },
+      "options": [
+        { "value": "yes", "label": "Yes" },
+        { "value": "no", "label": "No" },
+        { "value": "prefer_not", "label": "Prefer not to say", "semantic_role": "declined" }
+      ]
+    },
+    {
+      "id": "adhd_meds_ai_interest",
+      "type": "single_choice",
+      "title": "In the past 30 days, how interested were you in using AI for coding when your ADHD medication felt active?",
+      "help_text": "Compare those times with times when it didn’t feel active. Think about how much you wanted to use AI for coding.",
+      "required": false,
+      "show_if": {
+        "all": [
+          { "question_id": "adhd_meds_30d", "operator": "equals", "values": ["yes"] },
+          {
+            "question_id": "ai_days_30d",
+            "operator": "in",
+            "values": ["days_1_2", "days_3_9", "days_10_19", "days_20_30"]
+          },
+          { "question_id": "ai_task_effect_30d", "operator": "not_equals", "values": ["no_tech_tasks"] },
+          {
+            "question_id": "ai_coding_use_cases",
+            "operator": "not_in",
+            "values": ["none_coding"]
+          }
+        ]
+      },
+      "options": [
+        { "value": "much_less", "label": "Much less interested when my medication felt active" },
+        { "value": "somewhat_less", "label": "Somewhat less interested when my medication felt active" },
+        { "value": "about_same", "label": "About equally interested whether my medication felt active or not", "semantic_role": "neutral" },
+        { "value": "somewhat_more", "label": "Somewhat more interested when my medication felt active" },
+        { "value": "much_more", "label": "Much more interested when my medication felt active" },
+        { "value": "varied", "label": "My interest varied without a clear pattern", "semantic_role": "unsure" },
+        { "value": "not_both", "label": "I used AI for coding in only one of those situations, or neither", "semantic_role": "not_applicable" },
+        { "value": "couldnt_tell", "label": "I couldn’t tell when my medication felt active", "semantic_role": "unsure" },
+        { "value": "prefer_not", "label": "Prefer not to say", "semantic_role": "declined" }
+      ]
+    },
+    {
+      "id": "autism_status",
+      "type": "single_choice",
+      "title": "Which best describes your autism status?",
+      "required": false,
+      "options": [
+        { "value": "diagnosed", "label": "Formally diagnosed as autistic" },
+        { "value": "evaluating", "label": "Currently being evaluated, without a diagnosis yet" },
+        { "value": "suspected", "label": "I suspect or self-identify as autistic" },
+        { "value": "unsure", "label": "I’m unsure", "semantic_role": "unsure" },
+        { "value": "not_autistic", "label": "I don’t think I’m autistic" },
+        { "value": "prefer_not", "label": "Prefer not to say", "semantic_role": "declined" }
+      ]
+    },
+    {
+      "id": "other_conditions_text",
+      "type": "short_text",
+      "title": "Are there any other conditions or learning differences you’d like to mention?",
+      "help_text": "Optional. A name or short phrase is enough. Please leave out identifying details. Kept private and excluded from public releases.",
+      "required": false,
+      "private": true,
+      "placeholder": "Optional short phrase…",
+      "max_length": 200
+    },
+    {
+      "id": "country_connection",
+      "type": "short_text",
+      "required": false,
+      "private": true,
+      "max_length": 80,
+      "title": "Which country do you feel most connected to?",
+      "help_text": "Optional. Usually it's where you've lived for most of the last few years, but if you feel more at home in another country's culture, go with that. Just the country, please, not a city or region.",
+      "placeholder": "Country",
+      "explainer_title": "Why ask this?",
+      "explainer_body": "I've heard that people outside the US are often less upset about AI. This is a light way to check whether that shows up here. Your exact answer stays private. Any public results would only use broad regions, and only when enough people are in them."
+    },
+    {
+      "id": "closing_comments",
+      "type": "long_text",
+      "title": "What, if anything, do you wish people understood about how AI fits into your coding work—or is there an experience your answers didn’t capture?",
+      "help_text": "Optional. Please leave out names, employers, or other identifying details. Kept private by default.",
+      "required": false,
+      "private": true,
+      "placeholder": "Optional thoughts…",
+      "max_length": 2000
+    }
+  ],
+  "translations": {
+    "en": {
+      "translation_version": "2.1.1",
+      "native_label": "English",
+      "status": "published"
+    },
+    "zh-Hans": {
+      "translation_version": "2.1.1",
+      "native_label": "简体中文",
+      "status": "published",
+      "title": "程序员如何使用与看待 AI 工具",
+      "description": "一项关于编程偏好、生成式 AI 使用情况以及可选 ADHD 问题的简短社区调查。",
+      "results_status_message": "目前正在收集回复。收集期间不展示实时计数或初步图表。审阅完成后，将在本永久链接发布注明日期的汇总报告。",
+      "front_page": {
+        "subtitle": "一项关于编程偏好、生成式 AI 使用情况以及可选 ADHD 问题的简短社区调查。",
+        "intro": "我们想了解科技与编程领域的人如何体验生成式 AI 工具（如 ChatGPT、Claude、代码补全助手和 AI 编程代理）。无论您是否有 ADHD，也无论您每天使用、曾经尝试过还是从未使用过 AI，都欢迎参与。",
+        "intended_audience": "所有从事或关注编程与技术的人士——包括有或没有 ADHD 的人、每日 AI 用户、曾使用过的人以及避免使用 AI 的人。",
+        "time_estimate": "预计 2–4 分钟（将在小规模试测中核实）。",
+        "what_is_collected": "您的问卷选项（以稳定 ID 保存）、宽泛的来源链接标签（若 URL 含 ?source=...）、所用语言，以及仅用于重复质量信号的不可逆单向网络哈希。无需账号、姓名或邮箱。",
+        "who_can_see": "调查发起人会查看汇总数据与私密自由文本（可借助人工复核的 AI 主题归类）。公开页面仅发布经人工审阅并注明日期的汇总报告：人数少于 5 的小组将被隐藏，原始文本与健康补充信息绝不公开。",
+        "privacy_facts": [
+          "您的回答在保存时不包含姓名、账号、邮箱或原始 IP 地址。",
+          "最后您可以选择留下邮箱，以便提前收到结果。邮箱保存在单独的名单中，与您的回答没有关联，结果发出后即删除。",
+          "本机标准 Web 服务器访问日志（Apache2，每日轮转最长保留 14 天）以及 Cloudflare 边缘代理会记录常规 HTTP 元数据（如 IP、时间戳、URL 路径和浏览器标识）。",
+          "自由文本评论与可选健康补充信息保持私密，不包含在公开发布中。",
+          "所有健康相关问题均为选填，您无需透露任何健康信息即可完成调查。"
+        ],
+        "start_button_label": "开始填写"
+      },
+      "questions": {
+        "ai_sentiment_overall": {
+          "title": "总体而言，您对生成式 AI 工具的看法有多正面或多负面？",
+          "help_text": "生成式 AI 工具包括聊天机器人（如 ChatGPT 或 Claude）、代码补全助手和 AI 编程代理。请在 1 到 7 之间选择，或选择量表之外的“尚未形成看法”。",
+          "scale_min_label": "非常负面",
+          "scale_mid_label": "既不正面也不负面",
+          "scale_max_label": "非常正面",
+          "scale_na_label": "我尚未形成看法"
+        },
+        "ai_days_30d": {
+          "title": "在过去 30 天内，您有多少天使用过生成式 AI 工具？",
+          "options": {
+            "days_0": "0 天",
+            "days_1_2": "1–2 天",
+            "days_3_9": "3–9 天",
+            "days_10_19": "10–19 天",
+            "days_20_30": "20–30 天"
+          }
+        },
+        "ai_ever_used": {
+          "title": "您曾经使用过生成式 AI 工具吗？",
+          "options": {
+            "yes_former": "是，以前用过",
+            "no_never": "否，从未用过"
+          }
+        },
+        "ai_coding_use_cases": {
+          "title": "您在编程时亲自使用过生成式 AI 做以下哪些事情？",
+          "help_text": "可多选。",
+          "other_label": "其他用途",
+          "options": {
+            "explain_debug": "解释代码或排查错误",
+            "autocomplete": "在输入代码时提供补全建议",
+            "generate_code": "根据需求生成代码",
+            "agent_multistep": "让代理（Agent）执行多步骤修改",
+            "none_coding": "以上均无——我未在编程中使用过 AI"
+          }
+        },
+        "ai_task_effect_30d": {
+          "title": "回想过去 30 天中使用过 AI 的技术任务，它对您完成这些任务的能力有何影响？",
+          "options": {
+            "much_harder": "困难得多",
+            "somewhat_harder": "稍微更困难",
+            "no_difference": "没有明显差别",
+            "somewhat_easier": "稍微更容易",
+            "much_easier": "容易得多",
+            "varied_too_much": "因任务差异太大，难以一概而论",
+            "no_tech_tasks": "我未在技术任务中使用 AI"
+          }
+        },
+        "ai_experienced_benefits": {
+          "title": "在使用生成式 AI 时，您亲身体验过以下哪些情况（如有）？",
+          "help_text": "可多选。",
+          "other_label": "其他体验",
+          "options": {
+            "start_task": "帮我迈出开始任务的第一步",
+            "resume_thread": "在思路中断后帮我重新接上",
+            "finish_repetitive": "让重复性工作更容易完成",
+            "think_through": "为我提供梳理想法的方式",
+            "understand_code": "帮我理解不熟悉的代码或报错",
+            "non_coding_admin": "帮助处理非编程工作（如写作或整理）",
+            "none": "以上均无"
+          }
+        },
+        "ai_concerns": {
+          "title": "您对生成式 AI 有哪些顾虑或困扰（如有）？",
+          "help_text": "可多选。",
+          "other_label": "其他顾虑",
+          "options": {
+            "ethics_copyright": "伦理、版权或对创意工作的影响",
+            "environment": "环境或能源消耗影响",
+            "review_drain": "审查或调试 AI 输出比自己写代码更耗神",
+            "less_enjoyable": "削弱了自己解决问题的乐趣",
+            "skill_loss": "担心技能退化或缺乏深入理解",
+            "sidetracked": "容易分心或花费比预期更长的时间",
+            "workplace_pressure": "职场炒作或被迫使用 AI 的压力",
+            "privacy_control": "隐私、安全或大公司控制问题",
+            "none": "以上均无"
+          }
+        },
+        "coding_role": {
+          "title": "以下哪项最符合您从事大部分技术工作的角色或活动？",
+          "other_label": "其他角色",
+          "options": {
+            "swe": "软件工程师 / 开发者",
+            "devops_infra_sec": "DevOps / SRE / 基础设施 / 安全",
+            "data_ml": "数据 / 机器学习 / AI 工程师",
+            "lead_em": "技术负责人 / 架构师 / 工程经理",
+            "student_hobby": "学生或编程爱好者",
+            "non_coding_tech": "非编程技术岗位（设计、产品、测试等）",
+            "no_tech_work": "我目前不从事技术工作"
+          }
+        },
+        "paid_coding": {
+          "title": "您目前是否在有偿工作中编写代码？",
+          "options": {
+            "yes": "是",
+            "no": "否"
+          }
+        },
+        "enjoy_implementation": {
+          "title": "当您可以自由选择工作方式时，您有多享受亲手编写代码实现细节？",
+          "options": {
+            "not_at_all": "完全不喜欢",
+            "a_little": "有一点喜欢",
+            "somewhat": "有些喜欢",
+            "quite_a_bit": "相当喜欢",
+            "a_great_deal": "非常喜欢"
+          }
+        },
+        "workplace_ai_pressure": {
+          "title": "在您目前的有偿编程工作中，您感受到多大的使用 AI 工具的压力？",
+          "options": {
+            "none": "完全没有",
+            "a_little": "有一点",
+            "some": "有一些",
+            "quite_a_bit": "相当大",
+            "a_great_deal": "非常大",
+            "unsure": "不确定"
+          }
+        },
+        "adhd_status": {
+          "title": "以下哪项最符合您的 ADHD 情况？",
+          "help_text": "选填——您可以跳过所有健康问题并照常完成调查。",
+          "options": {
+            "diagnosed": "已获得正式 ADHD 诊断",
+            "evaluating": "正在接受评估，尚未确诊",
+            "suspected": "我怀疑自己有 ADHD，目前未在接受评估",
+            "unsure": "我不确定",
+            "no_adhd": "我认为自己没有 ADHD",
+            "prefer_not": "不愿透露"
+          }
+        },
+        "adhd_pattern_self_report": {
+          "title": "哪种情况最符合您对自身 ADHD 表现的感受？",
+          "help_text": "请选择最符合自己情况的描述。您可以根据自己的体验，也可以参考评估时得到的描述。",
+          "explainer_title": "这些描述是什么意思？",
+          "explainer_body": "注意力不集中可能表现为容易分心、做事时忘了进行到哪一步，或经常感到疲倦、精力不足或无聊。多动或冲动可能表现为精力过于旺盛、坐立不安，或还没想好就行动。如果两种描述都符合，可以选“两者都有”。",
+          "options": {
+            "inattentive": "主要是注意力不集中、精力不足（包括经常感到疲倦或无聊）",
+            "hyperactive_impulsive": "主要是多动（包括精力过于旺盛）或冲动",
+            "combined": "两者都有：注意力不集中，也有多动或冲动",
+            "another_pattern": "我会用其他方式描述自己的体验",
+            "unsure": "我不确定",
+            "prefer_not": "不愿透露"
+          }
+        },
+        "adhd_meds_30d": {
+          "title": "在过去 30 天内，您是否服用过治疗 ADHD 的处方药物？",
+          "options": {
+            "yes": "是",
+            "no": "否",
+            "prefer_not": "不愿透露"
+          }
+        },
+        "adhd_meds_ai_interest": {
+          "title": "过去 30 天里，当您感觉 ADHD 药物在起作用时，您有多想用 AI 辅助编程？",
+          "help_text": "请与感觉药物没有起作用的时候比较。这里问的是您有多想用 AI 辅助编程。",
+          "options": {
+            "much_less": "感觉药物起作用时，兴趣低得多",
+            "somewhat_less": "感觉药物起作用时，兴趣稍低",
+            "about_same": "不管是否感觉药物在起作用，兴趣都差不多",
+            "somewhat_more": "感觉药物起作用时，兴趣稍高",
+            "much_more": "感觉药物起作用时，兴趣高得多",
+            "varied": "我的兴趣时高时低，没有明显规律",
+            "not_both": "我只在其中一种情况下用过 AI 辅助编程，或者两种情况下都没用过",
+            "couldnt_tell": "我分不清药物什么时候在起作用",
+            "prefer_not": "不愿透露"
+          }
+        },
+        "autism_status": {
+          "title": "以下哪项最符合您的自闭症谱系（孤独症）情况？",
+          "options": {
+            "diagnosed": "已获得正式自闭症诊断",
+            "evaluating": "正在接受评估，尚未确诊",
+            "suspected": "我怀疑自己是自闭症谱系人士，或自我认同为自闭症谱系人士",
+            "unsure": "我不确定",
+            "not_autistic": "我认为自己不属于自闭症谱系",
+            "prefer_not": "不愿透露"
+          }
+        },
+        "other_conditions_text": {
+          "title": "您还有其他想提及的健康状况或学习差异吗？",
+          "help_text": "选填。只需名称或简短短语，请勿包含可识别个人身份的信息。内容保持私密，绝不公开发布。",
+          "placeholder": "选填简短短语…"
+        },
+        "country_connection": {
+          "title": "您觉得自己与哪个国家联系最紧密？",
+          "help_text": "选填。通常是您过去几年大部分时间居住的国家；如果您更认同另一个国家的文化，也可以填那个国家。只需填写国家，不必写城市或地区。",
+          "placeholder": "国家",
+          "explainer_title": "为什么问这个？",
+          "explainer_body": "我听说美国以外的人对 AI 的反感通常没那么强烈。这个问题是想粗略看看这里是否也有这种情况。您的具体回答会保密。任何公开结果只会按大的地区汇总，而且只在人数足够时才会显示。"
+        },
+        "closing_comments": {
+          "title": "关于 AI 如何融入您的编程工作，您希望他人了解什么？或者是否有问卷未涵盖的体验？",
+          "help_text": "选填。请勿包含姓名、雇主或其他可识别个人身份的信息。默认保持私密。",
+          "placeholder": "选填补充想法…"
+        }
+      }
+    },
+    "hi": {
+      "translation_version": "2.1.1",
+      "native_label": "हिन्दी",
+      "status": "published",
+      "title": "प्रोग्रामर AI टूल्स का अनुभव कैसे करते हैं",
+      "description": "कोडिंग प्राथमिकताओं, जनरेटिव AI के उपयोग और ADHD से जुड़े वैकल्पिक प्रश्नों पर एक छोटा सामुदायिक सर्वेक्षण।",
+      "results_status_message": "अभी उत्तर एकत्र किए जा रहे हैं। संग्रह के दौरान कोई लाइव गिनती या प्रारंभिक चार्ट नहीं दिखाए जाते। समीक्षा पूरी होने के बाद इसी स्थायी लिंक पर दिनांकित सारांश प्रकाशित किया जाएगा।",
+      "front_page": {
+        "subtitle": "कोडिंग प्राथमिकताओं, जनरेटिव AI के उपयोग और ADHD से जुड़े वैकल्पिक प्रश्नों पर एक छोटा सामुदायिक सर्वेक्षण।",
+        "intro": "हम जानना चाहते हैं कि टेक और प्रोग्रामिंग से जुड़े लोग जनरेटिव AI टूल्स (जैसे ChatGPT, Claude, कोड-कम्प्लीशन असिस्टेंट और AI कोडिंग एजेंट्स) का कैसा अनुभव करते हैं। चाहे आपको ADHD हो या न हो, और चाहे आप AI रोज़ उपयोग करते हों, कभी आज़माया हो या कभी नहीं—आपका स्वागत है।",
+        "intended_audience": "प्रोग्रामिंग और टेक से जुड़ा कोई भी व्यक्ति—चाहे ADHD हो या न हो, नियमित AI उपयोगकर्ता, पूर्व उपयोगकर्ता, या AI से दूर रहने वाले लोग।",
+        "time_estimate": "अनुमानित 2–4 मिनट (पायलट के दौरान सत्यापित किया जा रहा है)।",
+        "what_is_collected": "आपके उत्तर (स्थिर विकल्प ID के रूप में), लिंक का सामान्य स्रोत टैग (यदि URL में ?source=... हो), चुनी गई भाषा, और केवल डुप्लिकेट गुणवत्ता संकेत के लिए एक वन-वे नेटवर्क हैश। कोई खाता, नाम या ईमेल नहीं माँगा जाता।",
+        "who_can_see": "सर्वेक्षण मालिक समग्र आँकड़े और निजी फ़्री-टेक्स्ट उत्तरों की समीक्षा करता है (वैकल्पिक मानव-जाँचित AI थीम समूहन के साथ)। सार्वजनिक रूप से केवल मानव-समीक्षित, दिनांकित सारांश प्रकाशित होगा—छोटे समूह (< 5) छिपाए जाएँगे और कच्चे टेक्स्ट या स्वास्थ्य टिप्पणियाँ कभी प्रकाशित नहीं होंगी।",
+        "privacy_facts": [
+          "आपके उत्तर नाम, खाते, ईमेल या कच्चे IP पते के बिना सहेजे जाते हैं।",
+          "अंत में आप चाहें तो नतीजे पहले पाने के लिए अपना ईमेल दे सकते हैं। यह एक अलग सूची में रहता है, जो आपके उत्तरों से जुड़ी नहीं है, और नतीजे भेजने के बाद हटा दिया जाता है।",
+          "सामान्य वेब-सर्वर एक्सेस लॉग (इस होस्ट पर Apache2, अधिकतम 14 दिनों तक दैनिक रोटेशन) और Cloudflare प्रॉक्सी मानक HTTP मेटाडेटा जैसे IP, समय, URL पथ और ब्राउज़र जानकारी रिकॉर्ड करते हैं।",
+          "फ़्री-टेक्स्ट टिप्पणियाँ और वैकल्पिक स्वास्थ्य विवरण निजी रहते हैं और सार्वजनिक रिपोर्ट से बाहर रखे जाते हैं।",
+          "सभी स्वास्थ्य प्रश्न वैकल्पिक हैं—आप बिना कोई स्वास्थ्य जानकारी साझा किए सर्वेक्षण पूरा कर सकते हैं।"
+        ],
+        "start_button_label": "सर्वेक्षण शुरू करें"
+      },
+      "questions": {
+        "ai_sentiment_overall": {
+          "title": "कुल मिलाकर, जनरेटिव AI टूल्स के बारे में आपका दृष्टिकोण कितना सकारात्मक या नकारात्मक है?",
+          "help_text": "जनरेटिव AI टूल्स में चैटबॉट (जैसे ChatGPT या Claude), कोड-कम्प्लीशन असिस्टेंट और AI कोडिंग एजेंट्स शामिल हैं। 1 से 7 के बीच चुनें, या यदि आपने राय नहीं बनाई है तो स्केल के बाहर का विकल्प चुनें।",
+          "scale_min_label": "बहुत नकारात्मक",
+          "scale_mid_label": "न सकारात्मक न नकारात्मक",
+          "scale_max_label": "बहुत सकारात्मक",
+          "scale_na_label": "मैंने अभी कोई राय नहीं बनाई है"
+        },
+        "ai_days_30d": {
+          "title": "पिछले 30 दिनों में, आपने कितने दिन किसी जनरेटिव AI टूल का उपयोग किया?",
+          "options": {
+            "days_0": "0 दिन",
+            "days_1_2": "1–2 दिन",
+            "days_3_9": "3–9 दिन",
+            "days_10_19": "10–19 दिन",
+            "days_20_30": "20–30 दिन"
+          }
+        },
+        "ai_ever_used": {
+          "title": "क्या आपने कभी किसी जनरेटिव AI टूल का उपयोग किया है?",
+          "options": {
+            "yes_former": "हाँ, पहले उपयोग किया है",
+            "no_never": "नहीं, कभी उपयोग नहीं किया"
+          }
+        },
+        "ai_coding_use_cases": {
+          "title": "कोडिंग करते समय आपने व्यक्तिगत रूप से जनरेटिव AI का उपयोग इनमें से किन कामों के लिए किया है?",
+          "help_text": "जो भी लागू हों, सभी चुनें।",
+          "other_label": "कुछ और",
+          "options": {
+            "explain_debug": "कोड समझाने या डीबग करने के लिए",
+            "autocomplete": "टाइप करते समय कोड सुझाने के लिए",
+            "generate_code": "किसी अनुरोध से कोड जनरेट करने के लिए",
+            "agent_multistep": "किसी एजेंट से बहु-चरणीय बदलाव कराने के लिए",
+            "none_coding": "इनमें से कोई नहीं — मैंने कोडिंग के लिए AI का उपयोग नहीं किया"
+          }
+        },
+        "ai_task_effect_30d": {
+          "title": "पिछले 30 दिनों में जिन तकनीकी कार्यों में आपने AI का उपयोग किया, उन्हें पूरा करने की आपकी क्षमता पर इसका क्या प्रभाव पड़ा?",
+          "options": {
+            "much_harder": "बहुत अधिक कठिन",
+            "somewhat_harder": "कुछ हद तक कठिन",
+            "no_difference": "कोई उल्लेखनीय अंतर नहीं",
+            "somewhat_easier": "कुछ हद तक आसान",
+            "much_easier": "बहुत अधिक आसान",
+            "varied_too_much": "कार्य के अनुसार बहुत अलग रहा, कहना कठिन है",
+            "no_tech_tasks": "मैंने तकनीकी कार्यों के लिए AI का उपयोग नहीं किया"
+          }
+        },
+        "ai_experienced_benefits": {
+          "title": "जनरेटिव AI का उपयोग करते समय आपने व्यक्तिगत रूप से इनमें से क्या अनुभव किया है (यदि कोई हो)?",
+          "help_text": "जो भी लागू हों, सभी चुनें।",
+          "other_label": "कुछ और",
+          "options": {
+            "start_task": "किसी काम की शुरुआत करने में मदद मिली",
+            "resume_thread": "ध्यान भटकने के बाद फिर से शुरू करने में मदद मिली",
+            "finish_repetitive": "दोहराव वाले काम पूरे करना आसान हुआ",
+            "think_through": "किसी विचार को समझने-परखने का तरीका मिला",
+            "understand_code": "अपरिचित कोड या त्रुटियाँ समझने में मदद मिली",
+            "non_coding_admin": "गैर-कोडिंग काम (जैसे लेखन या व्यवस्थित करना) में मदद मिली",
+            "none": "इनमें से कोई नहीं"
+          }
+        },
+        "ai_concerns": {
+          "title": "जनरेटिव AI के बारे में आपकी क्या चिंताएँ हैं (यदि कोई हों)?",
+          "help_text": "जो भी लागू हों, सभी चुनें।",
+          "other_label": "कुछ और",
+          "options": {
+            "ethics_copyright": "नैतिकता, कॉपीराइट या रचनात्मक कार्य पर प्रभाव",
+            "environment": "पर्यावरण या ऊर्जा पर प्रभाव",
+            "review_drain": "AI आउटपुट की समीक्षा/डीबग करना खुद लिखने से ज़्यादा थकाऊ लगता है",
+            "less_enjoyable": "खुद समस्याएँ हल करने का आनंद कम हो जाता है",
+            "skill_loss": "कौशल या गहरी समझ कम होने की चिंता",
+            "sidetracked": "विषय से भटक जाना या सोचे से अधिक समय लग जाना",
+            "workplace_pressure": "कार्यस्थल में हाइप या AI उपयोग करने का दबाव",
+            "privacy_control": "गोपनीयता, सुरक्षा या कॉर्पोरेट नियंत्रण",
+            "none": "इनमें से कोई नहीं"
+          }
+        },
+        "coding_role": {
+          "title": "कौन-सा विकल्प उस भूमिका या गतिविधि का सबसे अच्छा वर्णन करता है जहाँ आप अपना अधिकांश तकनीकी काम करते हैं?",
+          "other_label": "अन्य भूमिका",
+          "options": {
+            "swe": "सॉफ़्टवेयर इंजीनियर / डेवलपर",
+            "devops_infra_sec": "DevOps / SRE / इन्फ्रास्ट्रक्चर / सुरक्षा",
+            "data_ml": "डेटा / ML / AI इंजीनियर",
+            "lead_em": "टेक लीड / आर्किटेक्ट / इंजीनियरिंग मैनेजर",
+            "student_hobby": "छात्र या शौकिया प्रोग्रामर",
+            "non_coding_tech": "गैर-कोडिंग टेक भूमिका (डिज़ाइन, प्रोडक्ट, QA आदि)",
+            "no_tech_work": "मैं अभी तकनीकी काम नहीं करता/करती"
+          }
+        },
+        "paid_coding": {
+          "title": "क्या आप वर्तमान में वेतनभोगी कार्य के हिस्से के रूप में कोड लिखते हैं?",
+          "options": {
+            "yes": "हाँ",
+            "no": "नहीं"
+          }
+        },
+        "enjoy_implementation": {
+          "title": "जब आपको काम करने का तरीका चुनने की स्वतंत्रता होती है, तो खुद कोड के कार्यान्वयन विवरण लिखने में आपको कितना आनंद आता है?",
+          "options": {
+            "not_at_all": "बिल्कुल नहीं",
+            "a_little": "थोड़ा-सा",
+            "somewhat": "कुछ हद तक",
+            "quite_a_bit": "काफ़ी अधिक",
+            "a_great_deal": "बहुत अधिक"
+          }
+        },
+        "workplace_ai_pressure": {
+          "title": "अपने वर्तमान वेतनभोगी कोडिंग कार्य में, आप AI टूल्स का उपयोग करने का कितना दबाव महसूस करते हैं?",
+          "options": {
+            "none": "बिल्कुल नहीं",
+            "a_little": "थोड़ा-सा",
+            "some": "कुछ",
+            "quite_a_bit": "काफ़ी अधिक",
+            "a_great_deal": "बहुत अधिक",
+            "unsure": "अनिश्चित"
+          }
+        },
+        "adhd_status": {
+          "title": "कौन-सा विकल्प आपकी ADHD स्थिति का सबसे अच्छा वर्णन करता है?",
+          "help_text": "वैकल्पिक—आप सभी स्वास्थ्य प्रश्न छोड़कर भी सर्वेक्षण पूरा कर सकते हैं।",
+          "options": {
+            "diagnosed": "औपचारिक रूप से ADHD का निदान हुआ है",
+            "evaluating": "मूल्यांकन चल रहा है, अभी तक निदान नहीं हुआ",
+            "suspected": "मुझे संदेह है कि मुझे ADHD है और अभी मूल्यांकन नहीं हो रहा",
+            "unsure": "मैं अनिश्चित हूँ",
+            "no_adhd": "मुझे नहीं लगता कि मुझे ADHD है",
+            "prefer_not": "बताना नहीं चाहता/चाहती"
+          }
+        },
+        "adhd_pattern_self_report": {
+          "title": "ADHD का आपका अनुभव किस विवरण से सबसे ज़्यादा मेल खाता है?",
+          "help_text": "जो विवरण आप पर सबसे सही बैठता है, उसे चुनें। आप अपने अनुभव के आधार पर जवाब दे सकते हैं या किसी जाँच में बताए गए विवरण को चुन सकते हैं।",
+          "explainer_title": "इन विवरणों का क्या मतलब है?",
+          "explainer_body": "ध्यान की कठिनाई का मतलब हो सकता है कि ध्यान भटक जाता है, आप भूल जाते हैं कि काम कहाँ तक पहुँचा था, या अक्सर थकान, कम ऊर्जा या ऊब महसूस होती है। अतिसक्रियता या आवेगशीलता में बहुत ज़्यादा ऊर्जा, बेचैनी महसूस होना या बिना सोचे कुछ कर देना शामिल हो सकता है। अगर दोनों विवरण आप पर लागू होते हैं तो “दोनों” चुनें।",
+          "options": {
+            "inattentive": "मुख्य रूप से ध्यान की कठिनाई और कम ऊर्जा (जैसे अक्सर थकान या ऊब महसूस होना)",
+            "hyperactive_impulsive": "मुख्य रूप से अतिसक्रियता (जैसे बहुत ज़्यादा ऊर्जा होना) या आवेगशीलता",
+            "combined": "दोनों — ध्यान की कठिनाई और अतिसक्रियता या आवेगशीलता",
+            "another_pattern": "मैं अपने अनुभव का वर्णन किसी और तरह करूँगा/करूँगी",
+            "unsure": "मुझे पक्का नहीं पता",
+            "prefer_not": "बताना नहीं चाहता/चाहती"
+          }
+        },
+        "adhd_meds_30d": {
+          "title": "पिछले 30 दिनों में, क्या आपने ADHD के उपचार के लिए प्रिस्क्रिप्शन दवा ली है?",
+          "options": {
+            "yes": "हाँ",
+            "no": "नहीं",
+            "prefer_not": "बताना नहीं चाहता/चाहती"
+          }
+        },
+        "adhd_meds_ai_interest": {
+          "title": "पिछले 30 दिनों में, जब आपको लगा कि आपकी ADHD की दवा असर कर रही है, तब कोडिंग के लिए AI इस्तेमाल करने में आपकी कितनी दिलचस्पी थी?",
+          "help_text": "इसकी तुलना उन मौकों से करें जब आपको दवा का असर महसूस नहीं हुआ। सोचें कि कोडिंग के लिए AI इस्तेमाल करने का आपका कितना मन था।",
+          "options": {
+            "much_less": "दवा का असर महसूस होने पर बहुत कम दिलचस्पी थी",
+            "somewhat_less": "दवा का असर महसूस होने पर कुछ कम दिलचस्पी थी",
+            "about_same": "दवा का असर महसूस हो या न हो, दिलचस्पी लगभग एक जैसी थी",
+            "somewhat_more": "दवा का असर महसूस होने पर कुछ ज़्यादा दिलचस्पी थी",
+            "much_more": "दवा का असर महसूस होने पर बहुत ज़्यादा दिलचस्पी थी",
+            "varied": "मेरी दिलचस्पी बदलती रही, कोई साफ़ पैटर्न नहीं था",
+            "not_both": "मैंने कोडिंग के लिए AI इनमें से सिर्फ़ एक स्थिति में इस्तेमाल किया, या किसी में भी नहीं",
+            "couldnt_tell": "मुझे पता नहीं चलता था कि दवा कब असर कर रही थी",
+            "prefer_not": "बताना नहीं चाहता/चाहती"
+          }
+        },
+        "autism_status": {
+          "title": "कौन-सा विकल्प आपकी ऑटिज़्म स्थिति का सबसे अच्छा वर्णन करता है?",
+          "options": {
+            "diagnosed": "औपचारिक रूप से ऑटिज़्म का निदान हुआ है",
+            "evaluating": "मूल्यांकन चल रहा है, अभी तक निदान नहीं हुआ",
+            "suspected": "मुझे संदेह है या मैं स्वयं को ऑटिस्टिक मानता/मानती हूँ",
+            "unsure": "मैं अनिश्चित हूँ",
+            "not_autistic": "मुझे नहीं लगता कि मैं ऑटिस्टिक हूँ",
+            "prefer_not": "बताना नहीं चाहता/चाहती"
+          }
+        },
+        "other_conditions_text": {
+          "title": "क्या कोई अन्य स्थिति या सीखने का अंतर है जिसका आप उल्लेख करना चाहेंगे?",
+          "help_text": "वैकल्पिक। एक नाम या छोटा वाक्यांश पर्याप्त है। कृपया पहचान उजागर करने वाला विवरण न लिखें। यह निजी रखा जाता है और सार्वजनिक रिपोर्ट में शामिल नहीं होता।",
+          "placeholder": "वैकल्पिक छोटा वाक्यांश…"
+        },
+        "country_connection": {
+          "title": "आप खुद को किस देश से सबसे ज़्यादा जुड़ा हुआ महसूस करते हैं?",
+          "help_text": "वैकल्पिक। आमतौर पर यह वह देश होता है जहाँ आप पिछले कुछ सालों में ज़्यादातर समय रहे हैं, लेकिन अगर आप किसी दूसरे देश की संस्कृति में ज़्यादा अपनापन महसूस करते हैं, तो वही लिखें। कृपया सिर्फ़ देश का नाम लिखें, शहर या राज्य नहीं।",
+          "placeholder": "देश",
+          "explainer_title": "यह क्यों पूछा जा रहा है?",
+          "explainer_body": "मैंने सुना है कि अमेरिका से बाहर के लोग AI को लेकर अक्सर कम नाराज़ होते हैं। यह सवाल हल्के तौर पर देखने के लिए है कि क्या यहाँ भी ऐसा दिखता है। आपका सटीक उत्तर निजी रहता है। सार्वजनिक नतीजों में सिर्फ़ बड़े क्षेत्रों का इस्तेमाल होगा, और तभी जब उनमें पर्याप्त लोग हों।"
+        },
+        "closing_comments": {
+          "title": "आप क्या चाहेंगे कि लोग यह समझें कि AI आपके कोडिंग काम में कैसे फिट होता है—या क्या कोई अनुभव ऐसा है जिसे आपके उत्तर नहीं पकड़ पाए?",
+          "help_text": "वैकल्पिक। कृपया नाम, कंपनी या अन्य पहचान वाले विवरण न लिखें। डिफ़ॉल्ट रूप से निजी।",
+          "placeholder": "वैकल्पिक विचार…"
+        }
+      }
+    },
+    "es": {
+      "translation_version": "2.1.1",
+      "native_label": "Español",
+      "status": "published",
+      "title": "Cómo viven las herramientas de IA las personas que programan",
+      "description": "Una encuesta comunitaria breve sobre preferencias al programar, uso de IA generativa y preguntas opcionales sobre TDAH.",
+      "results_status_message": "Actualmente se están recopilando respuestas. No se muestran conteos en vivo ni gráficos preliminares mientras la recolección sigue abierta. Se publicará un resumen fechado y revisado por una persona en este enlace permanente.",
+      "front_page": {
+        "subtitle": "Una encuesta comunitaria breve sobre preferencias al programar, uso de IA generativa y preguntas opcionales sobre TDAH.",
+        "intro": "Nos interesa saber cómo viven las personas del ámbito tecnológico las herramientas de IA generativa, como ChatGPT, Claude, asistentes de autocompletado y agentes de programación. Te damos la bienvenida tengas o no TDAH, y tanto si usas IA a diario como si la probaste una vez o nunca la has usado.",
+        "intended_audience": "Cualquier persona vinculada a la programación o la tecnología: con o sin TDAH, personas que usan IA a diario, quienes dejaron de usarla y quienes la evitan.",
+        "time_estimate": "Aproximadamente 2–4 minutos (en verificación durante el piloto).",
+        "what_is_collected": "Tus respuestas (guardadas con IDs estables), la etiqueta general de enlace de origen (si aparece ?source=... en la URL), el idioma elegido y un hash unidireccional de red usado solo como señal de calidad ante duplicados. No se piden cuentas, nombres ni correo electrónico.",
+        "who_can_see": "La persona responsable revisa agregados y textos privados (con agrupación temática asistida por IA revisada por una persona). En público solo se difunde un resumen fechado revisado manualmente: los grupos pequeños (< 5) se suprimen y los comentarios o textos de salud nunca se publican.",
+        "privacy_facts": [
+          "Tus respuestas se guardan sin nombres, cuentas, correos ni direcciones IP sin procesar.",
+          "Al final puedes dejar tu correo si quieres recibir los resultados antes. Se guarda en una lista aparte, sin relación con tus respuestas, y se borra cuando se envían los resultados.",
+          "Los registros estándar del servidor web (Apache2 en este servidor, rotados a diario hasta 14 días) y el proxy de Cloudflare registran metadatos HTTP habituales como IP, fecha/hora, ruta URL y navegador.",
+          "Los comentarios abiertos y menciones opcionales de salud permanecen privados y se excluyen de las publicaciones públicas.",
+          "Todas las preguntas de salud son opcionales: puedes completar la encuesta sin compartir datos de salud."
+        ],
+        "start_button_label": "Comenzar encuesta"
+      },
+      "questions": {
+        "ai_sentiment_overall": {
+          "title": "En general, ¿qué tan favorable o desfavorable es tu opinión sobre las herramientas de IA generativa?",
+          "help_text": "Las herramientas de IA generativa incluyen chatbots (como ChatGPT o Claude), asistentes de autocompletado de código y agentes de programación. Elige un valor del 1 al 7, o la opción fuera de la escala si aún no tienes una opinión formada.",
+          "scale_min_label": "Muy desfavorable",
+          "scale_mid_label": "Ni favorable ni desfavorable",
+          "scale_max_label": "Muy favorable",
+          "scale_na_label": "No me he formado una opinión"
+        },
+        "ai_days_30d": {
+          "title": "En los últimos 30 días, ¿cuántos días usaste una herramienta de IA generativa?",
+          "options": {
+            "days_0": "0 días",
+            "days_1_2": "1–2 días",
+            "days_3_9": "3–9 días",
+            "days_10_19": "10–19 días",
+            "days_20_30": "20–30 días"
+          }
+        },
+        "ai_ever_used": {
+          "title": "¿Has usado alguna vez una herramienta de IA generativa?",
+          "options": {
+            "yes_former": "Sí, la he usado antes",
+            "no_never": "No, nunca la he usado"
+          }
+        },
+        "ai_coding_use_cases": {
+          "title": "¿Para cuáles de estas tareas has usado personalmente IA generativa al programar?",
+          "help_text": "Selecciona todas las que correspondan.",
+          "other_label": "Otra cosa",
+          "options": {
+            "explain_debug": "Explicar o depurar código",
+            "autocomplete": "Sugerir código mientras escribo",
+            "generate_code": "Generar código a partir de una petición",
+            "agent_multistep": "Hacer que un agente realice cambios en varios pasos",
+            "none_coding": "Ninguna de estas — no he usado IA para programar"
+          }
+        },
+        "ai_task_effect_30d": {
+          "title": "Pensando en las tareas técnicas en las que usaste IA en los últimos 30 días, ¿cómo afectó a tu capacidad para completarlas?",
+          "options": {
+            "much_harder": "Mucho más difícil",
+            "somewhat_harder": "Algo más difícil",
+            "no_difference": "Sin diferencia notable",
+            "somewhat_easier": "Algo más fácil",
+            "much_easier": "Mucho más fácil",
+            "varied_too_much": "Varió demasiado según la tarea para decirlo",
+            "no_tech_tasks": "No usé IA para tareas técnicas"
+          }
+        },
+        "ai_experienced_benefits": {
+          "title": "¿Cuáles de estos efectos, si alguno, has experimentado personalmente al usar IA generativa?",
+          "help_text": "Selecciona todas las que correspondan.",
+          "other_label": "Otra cosa",
+          "options": {
+            "start_task": "Me ayudó a empezar una tarea",
+            "resume_thread": "Me ayudó a retomar tras perder el hilo",
+            "finish_repetitive": "Hizo más fácil terminar trabajo repetitivo",
+            "think_through": "Me dio una forma de pensar y madurar una idea",
+            "understand_code": "Me ayudó a entender código desconocido o errores",
+            "non_coding_admin": "Me ayudó con tareas ajenas al código (escribir u organizar)",
+            "none": "Ninguna de estas"
+          }
+        },
+        "ai_concerns": {
+          "title": "¿Qué preocupaciones, si alguna, tienes sobre la IA generativa?",
+          "help_text": "Selecciona todas las que correspondan.",
+          "other_label": "Otra cosa",
+          "options": {
+            "ethics_copyright": "Ética, derechos de autor o impacto en el trabajo creativo",
+            "environment": "Impacto ambiental o energético",
+            "review_drain": "Revisar o depurar lo que genera la IA me agota más que escribirlo yo",
+            "less_enjoyable": "Quita el disfrute de resolver problemas por mi cuenta",
+            "skill_loss": "Preocupación por perder habilidades o comprensión profunda",
+            "sidetracked": "Distraerme o tardar más de lo previsto",
+            "workplace_pressure": "Exageración o presión laboral para usar IA",
+            "privacy_control": "Privacidad, seguridad o control corporativo",
+            "none": "Ninguna de estas"
+          }
+        },
+        "coding_role": {
+          "title": "¿Cuál opción describe mejor el rol o actividad donde realizas la mayor parte de tu trabajo técnico?",
+          "other_label": "Otro rol",
+          "options": {
+            "swe": "Ingeniería / desarrollo de software",
+            "devops_infra_sec": "DevOps / SRE / infraestructura / seguridad",
+            "data_ml": "Datos / ML / ingeniería de IA",
+            "lead_em": "Tech lead / arquitectura / gestión de ingeniería",
+            "student_hobby": "Estudiante o programador/a aficionado/a",
+            "non_coding_tech": "Rol técnico sin programación (diseño, producto, QA, etc.)",
+            "no_tech_work": "Actualmente no realizo trabajo técnico"
+          }
+        },
+        "paid_coding": {
+          "title": "¿Actualmente escribes código como parte de un trabajo remunerado?",
+          "options": {
+            "yes": "Sí",
+            "no": "No"
+          }
+        },
+        "enjoy_implementation": {
+          "title": "Cuando puedes elegir libremente cómo trabajar, ¿cuánto disfrutas escribiendo tú mismo/a los detalles de implementación del código?",
+          "options": {
+            "not_at_all": "Nada",
+            "a_little": "Un poco",
+            "somewhat": "Algo",
+            "quite_a_bit": "Bastante",
+            "a_great_deal": "Muchísimo"
+          }
+        },
+        "workplace_ai_pressure": {
+          "title": "En tu trabajo remunerado actual de programación, ¿cuánta presión sientes para usar herramientas de IA?",
+          "options": {
+            "none": "Ninguna",
+            "a_little": "Un poco",
+            "some": "Algo",
+            "quite_a_bit": "Bastante",
+            "a_great_deal": "Muchísima",
+            "unsure": "No estoy seguro/a"
+          }
+        },
+        "adhd_status": {
+          "title": "¿Qué opción describe mejor tu situación respecto al TDAH?",
+          "help_text": "Opcional: puedes omitir todas las preguntas de salud y completar la encuesta igualmente.",
+          "options": {
+            "diagnosed": "Diagnóstico formal de TDAH",
+            "evaluating": "Actualmente en evaluación, aún sin diagnóstico",
+            "suspected": "Sospecho que tengo TDAH y no estoy en evaluación",
+            "unsure": "No estoy seguro/a",
+            "no_adhd": "No creo tener TDAH",
+            "prefer_not": "Prefiero no responder"
+          }
+        },
+        "adhd_pattern_self_report": {
+          "title": "¿Qué patrón describe mejor tu experiencia con el TDAH?",
+          "help_text": "Elige la descripción que mejor encaje contigo. Puedes basarte en tu experiencia o en lo que te dijeron en una evaluación.",
+          "explainer_title": "¿Qué significan estas descripciones?",
+          "explainer_body": "La inatención puede manifestarse como dificultad para concentrarte o seguir el hilo de una tarea, o como sentirte a menudo cansado/a, sin energía o aburrido/a. La hiperactividad o la impulsividad pueden manifestarse como tener mucha energía, inquietud o actuar antes de pensarlo. Si las dos descripciones encajan contigo, elige la opción «Tanto inatención como…».",
+          "options": {
+            "inattentive": "Principalmente inatención y poca energía (por ejemplo, sentirte cansado/a o aburrido/a a menudo)",
+            "hyperactive_impulsive": "Principalmente hiperactividad (por ejemplo, tener mucha energía) o impulsividad",
+            "combined": "Tanto inatención como hiperactividad o impulsividad",
+            "another_pattern": "Describiría mi experiencia de otra manera",
+            "unsure": "No lo tengo claro",
+            "prefer_not": "Prefiero no decirlo"
+          }
+        },
+        "adhd_meds_30d": {
+          "title": "En los últimos 30 días, ¿has tomado medicación con receta como tratamiento para el TDAH?",
+          "options": {
+            "yes": "Sí",
+            "no": "No",
+            "prefer_not": "Prefiero no responder"
+          }
+        },
+        "adhd_meds_ai_interest": {
+          "title": "En los últimos 30 días, ¿cuánto interés tenías en usar la IA para programar cuando sentías el efecto de tu medicación para el TDAH?",
+          "help_text": "Compara esos momentos con aquellos en que no sentías su efecto. Piensa en las ganas que tenías de usar la IA para programar.",
+          "options": {
+            "much_less": "Mucho menos interés cuando sentía el efecto de la medicación",
+            "somewhat_less": "Algo menos de interés cuando sentía el efecto de la medicación",
+            "about_same": "Más o menos el mismo interés, sintiera o no el efecto de la medicación",
+            "somewhat_more": "Algo más de interés cuando sentía el efecto de la medicación",
+            "much_more": "Mucho más interés cuando sentía el efecto de la medicación",
+            "varied": "Mi interés variaba sin un patrón claro",
+            "not_both": "Usé la IA para programar en una sola de esas situaciones o en ninguna",
+            "couldnt_tell": "No distinguía cuándo sentía el efecto de la medicación",
+            "prefer_not": "Prefiero no decirlo"
+          }
+        },
+        "autism_status": {
+          "title": "¿Qué opción describe mejor tu situación respecto al autismo?",
+          "options": {
+            "diagnosed": "Diagnóstico formal de autismo",
+            "evaluating": "Actualmente en evaluación, aún sin diagnóstico",
+            "suspected": "Sospecho o me autoidentifico como autista",
+            "unsure": "No estoy seguro/a",
+            "not_autistic": "No creo ser autista",
+            "prefer_not": "Prefiero no responder"
+          }
+        },
+        "other_conditions_text": {
+          "title": "¿Hay alguna otra condición o diferencia de aprendizaje que quieras mencionar?",
+          "help_text": "Opcional. Basta con un nombre o frase corta. No incluyas datos identificativos. Se mantiene privado y excluido de informes públicos.",
+          "placeholder": "Frase corta opcional…"
+        },
+        "country_connection": {
+          "title": "¿Con qué país te sientes más conectado/a?",
+          "help_text": "Opcional. Normalmente es donde has vivido la mayor parte de los últimos años, pero si te sientes más identificado/a con la cultura de otro país, pon ese. Solo el país, por favor, no la ciudad ni la región.",
+          "placeholder": "País",
+          "explainer_title": "¿Por qué esta pregunta?",
+          "explainer_body": "He oído que fuera de EE. UU. la gente suele estar menos molesta con la IA. Esta pregunta es una forma sencilla de ver si eso se nota aquí. Tu respuesta exacta se mantiene privada. Los resultados públicos solo usarían regiones amplias, y solo cuando haya suficientes personas en ellas."
+        },
+        "closing_comments": {
+          "title": "¿Qué te gustaría que la gente entendiera sobre el papel de la IA en tu trabajo de programación? ¿O hay alguna experiencia que tus respuestas no hayan recogido?",
+          "help_text": "Opcional. No incluyas nombres, empleadores ni datos identificativos. Privado por defecto.",
+          "placeholder": "Comentarios opcionales…"
+        }
+      }
+    }
+  }
+}

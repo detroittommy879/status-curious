@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Status: Curious · brand mark variants</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    (function(){try{var s=localStorage.getItem("pp_theme");var t=(s==="light"||s==="dark")?s:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/brand.css" />
+  <style>
+    body { background: var(--bg); }
+    .lab { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    .lab-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+    .lab-card { border: 1px solid var(--border); border-radius: 18px; padding: 2rem 1rem 1rem; background: var(--bg-card); }
+    .lab-card h2 { font-size: 1rem; margin: 1rem 0 0; text-align: center; color: var(--text-muted); font-weight: 500; }
+    .lab-card .sc-brand { --sc-size: 170px; }
+    @media (max-width: 600px) { .lab-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="lab">
+    <div class="lab-head">
+      <h1 style="margin:0;">Brand mark variants</h1>
+      <button type="button" class="btn btn-secondary btn-sm" id="theme">Toggle light / dark</button>
+    </div>
+    <p class="muted">Same motion, four palettes. Pick one and set <code>data-variant</code> on the canvas.</p>
+    <div class="lab-grid" id="grid"></div>
+  </main>
+  <script>
+    const names = { neon: "neon (closest to the original)", aurora: "aurora (cool green → violet)", ember: "ember (warm gold → magenta)", mono: "mono (electric blue)" };
+    document.getElementById("grid").innerHTML = Object.entries(names).map(([v, label]) => `
+      <section class="lab-card">
+        <div class="sc-brand">
+          <canvas class="sc-emblem" data-variant="${v}" aria-hidden="true"></canvas>
+          <div class="sc-wordmark" role="img" aria-label="Status: Curious">
+            <span class="sc-word1">STATUS:</span>
+            <span class="sc-word2">CUR<span class="sc-i">I<svg class="sc-spark" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="currentColor" d="M0-10Q0 0 10 0Q0 0 0 10Q0 0-10 0Q0 0 0-10Z"/></svg></span>OUS</span>
+            <span class="sc-tagline">OPEN-SOURCE SURVEYS &amp; INSIGHTS</span>
+          </div>
+        </div>
+        <h2>${label}</h2>
+      </section>`).join("");
+    document.getElementById("theme").addEventListener("click", () => {
+      const r = document.documentElement;
+      r.setAttribute("data-theme", r.getAttribute("data-theme") === "light" ? "dark" : "light");
+    });
+  </script>
+  <script src="js/brand-mark.js"></script>
+</body>
+</html>
