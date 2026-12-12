@@ -41,7 +41,7 @@ For every target locale:
 ## 6. Privacy & Publication Safety Check
 - Verify front-page privacy copy matches real app + reverse-proxy + hosting logs (never over-promise *"completely anonymous"* if HTTP access logs retain IPs).
 - Verify free-text / health write-ins are marked `private: true` and excluded from public snapshots.
-- Verify small-group suppression (`small_group_threshold >= 5`) and manual snapshot publication are enabled.
+- Verify small-group suppression (`small_group_threshold >= 5`) and manual snapshot publication are enabled. Test with synthetic responses where one group is very small. Plan a separate [privacy review](./ANALYZING_RESULTS.md#privacy-review-before-sharing-results) of the actual output before sharing it.
 
 ## 7. Output Format
 1. Question inventory table.

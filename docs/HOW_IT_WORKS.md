@@ -88,8 +88,8 @@ None of this checks whether a question is *worded* well or worth asking. That's 
 ## Privacy model
 
 - No accounts, names or emails. Raw IP addresses are never stored. A per-survey keyed hash of the network is kept only to *flag* possible duplicates, not to block them by default.
-- Free-text answers and questions marked `private` never appear on the public results page.
-- Public results exist only after the owner publishes a snapshot by hand. Groups smaller than the threshold (default 5) are suppressed.
+- Public snapshots omit raw free text. Structured answers can still contribute to aggregates even when the question is marked `private`.
+- Public results exist only after the owner publishes a snapshot by hand. The app hides small positive counts (default threshold 5). Totals or earlier releases can reveal them. Follow the [privacy review](./ANALYZING_RESULTS.md#privacy-review-before-sharing-results) before sharing results.
 - Shared links carry a channel tag (`share-<source>`), never a per-person ID.
 - Your reverse proxy probably logs IPs. Say so in the survey's privacy facts.
 

@@ -79,7 +79,7 @@ Branching (`show_if`) may only refer to **earlier** questions. A leaf is `{quest
 
 Rules that save trouble later:
 - IDs (`id`, option `value`) are permanent once there's data. Use short, meaningful snake_case.
-- Mark sensitive or free-text questions `"private": true` so they never appear in public results.
+- Mark sensitive or free-text questions `"private": true`. Structured answers can still appear in aggregates. Check the proposed public JSON before sharing results.
 - Offer a way out on sensitive questions ("Prefer not to say").
 
 ### 3. Check the logic, every time questions change
@@ -129,7 +129,9 @@ Explain before you do it: pilot answers stay separate and aren't counted, and **
 - Progress: `GET $PP/api/admin/surveys/<slug>` (`live_response_count`), or `GET …/review?dataset_mode=live` for aggregates.
 - Close: `PUT … {"status": "closed"}`.
 - Export for analysis: `GET …/export?format=csv&dataset_mode=live` (or `json`). Follow `docs/ANALYZING_RESULTS.md`.
-- Publish public results **only when the human asks**: `POST …/snapshots` with `{"dataset_mode": "live", "findings_summary": "..."}`. Small groups are suppressed and private free text is left out automatically. Still check small subgroups by hand first.
+- **Before any release, including results emails**, follow the [privacy review](../../docs/ANALYZING_RESULTS.md#privacy-review-before-sharing-results). Ask several models independently to infer hidden counts from the proposed public material, including JSON, percentages, totals and previous releases. Six answers and five visible in one of two categories reveal the hidden one. Use approved environments only. Keep raw responses, write-ins and email lists out of prompts.
+- Have a human check the findings. Withhold risky breakdowns and repeat the review. Stop if any risk remains unresolved or the exact output cannot be checked. Only publish the version the owner explicitly approves.
+- `POST …/snapshots` with `{"dataset_mode": "live", "findings_summary": "..."}` publishes immediately. Never use it to preview results.
 
 ### Early results by email (optional)
 

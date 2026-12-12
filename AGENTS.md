@@ -43,7 +43,9 @@ When someone asks "how do I use this?", walk them through it in this order, and 
 
 ## Analyzing results with a human
 
-Export CSV/JSON and the survey definition, then follow the outline in `docs/ANALYZING_RESULTS.md`: clean up, describe with correct denominators, compare the groups in the research question, theme free text with a human checking every theme, state sample limitations, then visualize. That outline is a starting point. Choose the analysis and presentation that best fit their question, and offer alternatives. Before anything is published, check small subgroups by hand: suppression is per cell and can be undone by subtraction.
+Export CSV/JSON and the survey definition, then follow the outline in `docs/ANALYZING_RESULTS.md`: clean up, describe with correct denominators, compare the groups in the research question, theme free text with a human checking every theme, state sample limitations, then visualize. That outline is a starting point. Choose the analysis and presentation that best fit their question, and offer alternatives.
+
+**Before sharing any results**, follow the [privacy review](./docs/ANALYZING_RESULTS.md#privacy-review-before-sharing-results), including for emails and updated reports. Have several models independently try to infer hidden answers from the proposed release and earlier reports. Keep participant records out of prompts. A human must check the findings. Withhold risky details, repeat the checks and get the owner's approval for the exact version. If the full public output cannot be checked, do not publish.
 
 ## Before you finish a change
 

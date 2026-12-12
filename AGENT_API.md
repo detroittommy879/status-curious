@@ -35,7 +35,7 @@ Admin & Agent endpoints accept:
 - `GET {{BASE_URL}}/api/admin/survey-template` — defaults for a new survey, including the starter whole-survey review questions
 - `GET {{BASE_URL}}/api/admin/surveys/{slug}/review?dataset_mode=pilot|live` — review aggregates, denominators, `ready_for_review`, duplicate signals, and private write-ins
 - `GET {{BASE_URL}}/api/admin/surveys/{slug}/crosstab?row_q=...&col_q=...&dataset_mode=pilot|live`
-- `POST {{BASE_URL}}/api/admin/surveys/{slug}/snapshots` — manually publish a dated public snapshot (suppresses counts `< small_group_threshold`, omits all private free text)
+- `POST {{BASE_URL}}/api/admin/surveys/{slug}/snapshots` — **publishes immediately**. Complete the [privacy review](./docs/ANALYZING_RESULTS.md#privacy-review-before-sharing-results) and obtain owner approval first. Automatic suppression of small counts can leave enough information to reconstruct them.
 - `GET {{BASE_URL}}/api/admin/surveys/{slug}/export?format=csv|json&dataset_mode=pilot|live`
 - `GET {{BASE_URL}}/api/admin/surveys/{slug}/responses?dataset_mode=pilot|live` — individual responses (owner only; includes hidden, excludes trashed)
 - `PATCH {{BASE_URL}}/api/admin/surveys/{slug}/responses/{id}?is_hidden=true|false` — hide from results; `DELETE` moves it to the trash; `POST …/responses/{id}/restore`; `DELETE …?purge=true` erases a trashed response

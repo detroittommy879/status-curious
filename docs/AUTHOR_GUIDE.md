@@ -32,8 +32,8 @@ Before public launch:
 2. Once `min_responses_for_review` is reached, `/surveys/admin-surveys` flags **Ready for review** (the public page remains untouched).
 3. Review the aggregates, shared-IP `duplicate_signal` sensitivity check, and private free-text write-ins in `/surveys/admin-surveys`.
 4. Optionally group private `other_conditions_text` write-ins with AI assistance — always review the original phrase alongside any proposed label and keep ambiguous items uncoded.
-5. Before sharing health results, check the full public output for recoverable small counts. For example, six respondents in total and five visible in one category can reveal the one hidden in another. Today's automatic suppression leaves exact denominators and related tables in the snapshot. Keep the ADHD pilot unpublished until the public output addresses that risk.
-6. Click **Publish Dated Snapshot** with a human-checked summary, explicit `collection_continues` flag, and small-group suppression threshold (`>= 5`).
+5. Complete the [privacy review](./ANALYZING_RESULTS.md#privacy-review-before-sharing-results) before sharing any results. Ask several models independently to look for recoverable counts. Check their findings by hand, omit risky details and review the revised release. Keep the ADHD pilot unpublished until the public output addresses that risk.
+6. Only after the owner approves the exact output, click **Publish Dated Snapshot** with a human-checked summary, explicit `collection_continues` flag, and small-group suppression threshold (`>= 5`).
 
 ## 4. Proxy & Cloudflare-Optional Deployment
 - Verify whether your domain is proxied by Cloudflare (`dig +short <host>` and `ps aux | grep cloudflared`).

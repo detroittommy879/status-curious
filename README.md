@@ -24,7 +24,7 @@ One Docker container. One SQLite file. No accounts, no trackers, no live counts 
 Most survey tools are built for companies surveying customers. Status: Curious is for a person or a small group asking a **community** a real question: "do programmers with ADHD experience AI tools differently?" It's built around doing that honestly:
 
 - **Get the questions right before anyone answers.** People can review each question ("confusing", "options don't fit me", "too personal", "pointless for the goal"), then a test run catches the rest.
-- **Don't lose or leak anything.** Every edit is versioned, deletes go to a trash, results are private until you publish a reviewed snapshot, and small groups are hidden automatically.
+- **Don't lose or leak anything.** Every edit is versioned, deletes go to a trash, results are private until you publish a reviewed snapshot, and the app hides small counts. Totals can still give them away.
 - **Let an AI agent do the busywork.** Drafting, checking logic, piloting, monitoring and exporting all work over a documented API, with a ready-made [agent skill](./skills/status-curious/SKILL.md).
 
 ## Features
@@ -42,7 +42,7 @@ Most survey tools are built for companies surveying customers. Status: Curious i
 - **Logic check:** proves every question can be reached by trying every combination of earlier answers, and explains in plain English who sees what
 - **Pilot → live:** test-run answers are kept separate and never mix into real results
 - **History, archive and trash:** every save is a version you can restore. Archiving and trashing hide things without deleting them. Permanent deletion is a separate, deliberate step
-- **Careful results:** nothing is public until you publish a dated snapshot. Small groups are suppressed and free text is never published. CSV/JSON export for your own analysis
+- **Careful results:** nothing is public until you publish a dated snapshot. Snapshots omit raw free text. Follow the [privacy review](./docs/ANALYZING_RESULTS.md#privacy-review-before-sharing-results) before sharing results. CSV/JSON export for your own analysis
 - One tagged link per place you post (`?source=reddit`), to see where responses came from
 - "Know someone who fits?" share buttons on the survey list and the thank-you screen. Sharers can say where they're posting, and **Sharing & sources** shows which places brought responses
 - Link previews (title, description, image) on Facebook, Discord, Slack, X and chat apps
@@ -98,6 +98,8 @@ draft ─► review page (optional) ─► open · pilot ─► open · live ─
 ```
 
 At any point: **History** restores an earlier version, **Archive** hides a survey without deleting it, and the **Trash** holds removed responses and reviews until you restore or permanently erase them.
+
+**Why review the numbers?** If six people answered yes or no and five answered yes, hiding the “no” count still tells everyone that one person said no. The [privacy review](./docs/ANALYZING_RESULTS.md#privacy-review-before-sharing-results) explains how to check reports together and when to leave out a breakdown.
 
 ## Hosting
 
