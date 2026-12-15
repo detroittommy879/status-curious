@@ -25,6 +25,10 @@ jobs:
       - name: Run launch verification suite
         id: verify
         continue-on-error: true
+        env:
+          # The app's defaults point at /app/..., which only exists inside the Docker image.
+          DATABASE_PATH: ${{ runner.temp }}/ci-surveys.db
+          SEED_DIR: ${{ github.workspace }}/surveys
         run: |
           set -o pipefail
           ./scripts/verify.sh 2>&1 | tee verify-output.log
