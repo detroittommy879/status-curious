@@ -157,4 +157,4 @@ Then ask in plain words: *"Make a short survey about how remote work is going fo
 
 ## License
 
-Not yet chosen. Until a `LICENSE` file is added, all rights are reserved by the author.
+[MIT](./LICENSE) © 2026 [detroittommy879](https://github.com/detroittommy879/status-curious). You're free to use, modify and sell this, commercially too. Copies must keep the copyright notice and license text.
